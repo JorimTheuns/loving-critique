@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { CELLS, LOVE_LABELS } from '../data/cells';
+import { CELLS, LOVE_LABELS, CRITIQUE_LABELS } from '../data/cells';
 
 interface ChartScreenProps {
   primaryKey: string | null;
@@ -15,6 +15,12 @@ const GRID_ORDER = [
   ['1-0', '1-1', '1-2'],
   // row 2 (None love = index 0)
   ['0-0', '0-1', '0-2'],
+];
+
+const ALL_CELLS_ORDER = [
+  '2-1', '2-0', '2-2',
+  '1-1', '1-0', '1-2',
+  '0-0', '0-1', '0-2',
 ];
 
 export function ChartScreen({ primaryKey, secondaryKey, onRetake, onAbout }: ChartScreenProps) {
@@ -88,12 +94,63 @@ export function ChartScreen({ primaryKey, secondaryKey, onRetake, onAbout }: Cha
         a ground that never moves, and a lens you can put down.
       </p>
 
+      {/* How scoring works */}
+      <details className="chart-details">
+        <summary className="chart-details-toggle">How scoring works</summary>
+        <div className="chart-details-content">
+          <p>Each axis is scored in two steps — first we check <em>whether</em> something is present, then we check <em>what kind</em> it is.</p>
+
+          <div className="chart-details-axis" style={{ color: '#1878a8' }}>Self-Love</div>
+          <ol>
+            <li><strong>Is love present?</strong> Three questions check whether self-regard holds up under pressure — after failure, during struggle, and on your worst days. If not, you land on <em>None</em>.</li>
+            <li><strong>Is it conditional?</strong> Two questions check whether that love depends on performance. But if your baseline is strong, those signals get discounted — the system treats temporary harshness as noise when the ground holds. Strong conditionality with a weaker floor means <em>Conditional</em>. Otherwise: <em>Unconditional</em>.</li>
+          </ol>
+
+          <div className="chart-details-axis" style={{ color: '#c07020' }}>Self-Critique</div>
+          <ol>
+            <li><strong>Is critique active?</strong> Three questions check whether self-examination is happening — involuntary and background critique weigh heavier than deliberate reflection. If not much is happening, you land on <em>None</em>.</li>
+            <li><strong>Can you turn it off?</strong> Three questions check for an off switch — can you let go, can you rest, does stopping feel like falling behind? If the off switch works, critique is a <em>Conditional</em> tool. If it doesn't, it's an <em>Unconditional</em> treadmill.</li>
+          </ol>
+        </div>
+      </details>
+
+      {/* Reading recommendations for all cells */}
+      <details className="chart-details">
+        <summary className="chart-details-toggle">Reading recommendations for every cell</summary>
+        <div className="chart-details-content">
+          {ALL_CELLS_ORDER.map(key => {
+            const cell = CELLS[key];
+            const [l, c] = key.split('-').map(Number);
+            const isPrimary = key === primaryKey;
+            const isSecondary = key === secondaryKey;
+            return (
+              <div key={key} className={`chart-reading-item${isPrimary ? ' chart-reading-highlight' : ''}`}>
+                <div className="chart-reading-header">
+                  <span className="chart-reading-emoji">{cell.emoji}</span>
+                  <span className="chart-reading-name">{cell.name}</span>
+                  <span className="chart-reading-pos">
+                    {LOVE_LABELS[l]} love, {CRITIQUE_LABELS[c]} critique
+                  </span>
+                  {isPrimary && <span className="chart-reading-badge">You</span>}
+                  {isSecondary && <span className="chart-reading-badge chart-reading-badge-sec">Drift</span>}
+                </div>
+                <div className="chart-reading-book">
+                  <a href={cell.reading.url} target="_blank" rel="noopener noreferrer">
+                    <em>{cell.reading.title}</em>
+                  </a> by {cell.reading.author}
+                </div>
+                <div className="chart-reading-why">{cell.reading.why}</div>
+              </div>
+            );
+          })}
+        </div>
+      </details>
+
       <div className="share-box">
         <p>Curious what your friends or lovers score?</p>
         <button
           className="begin-btn"
           onClick={handleShare}
-          style={{ fontSize: '0.72rem', padding: '0.7rem 2rem' }}
         >
           {shareText}
         </button>
@@ -102,12 +159,12 @@ export function ChartScreen({ primaryKey, secondaryKey, onRetake, onAbout }: Cha
         </p>
       </div>
 
-      <div className="retake-link" onClick={onRetake} tabIndex={0} role="button">
+      <button className="chart-action-btn" onClick={onRetake}>
         Retake the quiz
-      </div>
-      <div className="about-link" onClick={onAbout} tabIndex={0} role="button">
+      </button>
+      <button className="chart-action-btn chart-action-btn-subtle" onClick={onAbout}>
         About this project
-      </div>
+      </button>
       <div style={{ height: '2rem' }} />
     </div>
   );

@@ -4,11 +4,12 @@ import { TOTAL_QUESTIONS } from './data/questions';
 import { computeResults, type QuizResult } from './data/scoring';
 import { IntroScreen } from './components/IntroScreen';
 import { QuizScreen } from './components/QuizScreen';
+import { DisclaimerScreen } from './components/DisclaimerScreen';
 import { ResultsScreen } from './components/ResultsScreen';
 import { ChartScreen } from './components/ChartScreen';
 import { AboutScreen } from './components/AboutScreen';
 
-type Screen = 'intro' | 'quiz' | 'results' | 'chart' | 'about';
+type Screen = 'intro' | 'quiz' | 'disclaimer' | 'results' | 'chart' | 'about';
 
 function App() {
   const [screen, setScreen] = useState<Screen>('intro');
@@ -45,7 +46,7 @@ function App() {
     } else {
       const r = computeResults(answers as number[]);
       setResult(r);
-      goToScreen('results');
+      goToScreen('disclaimer');
       // Fire-and-forget submission to analytics
       fetch('/api/submit', {
         method: 'POST',
@@ -84,6 +85,10 @@ function App() {
     goToScreen(result ? 'chart' : 'intro');
   }, [goToScreen, result]);
 
+  const handleDisclaimerContinue = useCallback(() => {
+    goToScreen('results');
+  }, [goToScreen]);
+
   switch (screen) {
     case 'intro':
       return <IntroScreen onBegin={handleBegin} />;
@@ -97,6 +102,8 @@ function App() {
           onBack={handleBack}
         />
       );
+    case 'disclaimer':
+      return <DisclaimerScreen onContinue={handleDisclaimerContinue} />;
     case 'results':
       return result ? (
         <ResultsScreen

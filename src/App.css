@@ -201,6 +201,37 @@
   pointer-events: none;
 }
 
+.intro-hotkeys {
+  font-size: 0.6rem;
+  color: var(--muted);
+  opacity: 0.6;
+  margin-top: 1rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ═══ DISCLAIMER ═══ */
+.disclaimer-screen-content {
+  text-align: center;
+  max-width: 360px;
+  margin-bottom: 2rem;
+}
+.disclaimer-title {
+  font-weight: 300;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+}
+.disclaimer-screen-content p {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+}
+.disclaimer-screen-content p:last-child {
+  margin-bottom: 0;
+}
+
 /* ═══ RESULTS ═══ */
 .result-card {
   width: 100%;
@@ -351,6 +382,49 @@
   text-align: right;
 }
 
+/* Scoring narrative */
+.scoring-narrative {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 0.68rem;
+  line-height: 1.65;
+}
+.scoring-narrative-title {
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin-bottom: 0.5rem;
+}
+.scoring-narrative p {
+  margin-bottom: 0.5rem;
+}
+.scoring-narrative-axis {
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+.scoring-narrative ol {
+  padding-left: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+.scoring-narrative ol li {
+  margin-bottom: 0.35rem;
+}
+.scoring-narrative-note {
+  font-size: 0.62rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+.scoring-narrative-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.75rem 0;
+}
+
 .debug-summary {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
@@ -487,6 +561,109 @@
 }
 .chart-footnote em { color: #706858; font-style: normal; font-weight: 600; }
 
+/* Chart details (scoring overview + reading list) */
+.chart-details {
+  width: 100%;
+  margin-top: 1rem;
+}
+.chart-details-toggle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  list-style: none;
+  letter-spacing: 0.03em;
+  padding: 0.6rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.chart-details-toggle::-webkit-details-marker { display: none; }
+.chart-details-toggle:hover { color: var(--text); }
+.chart-details-content {
+  margin-top: 0.4rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+.chart-details-content p {
+  margin-bottom: 0.5rem;
+}
+.chart-details-axis {
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+.chart-details-content ol {
+  padding-left: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+.chart-details-content ol li {
+  margin-bottom: 0.3rem;
+}
+
+/* Chart reading list */
+.chart-reading-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.chart-reading-item:last-child { border-bottom: none; }
+.chart-reading-highlight {
+  background: rgba(0,0,0,0.02);
+  margin: 0 -0.6rem;
+  padding: 0.6rem;
+  border-radius: 8px;
+}
+.chart-reading-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+.chart-reading-emoji { font-size: 0.9rem; }
+.chart-reading-name { font-weight: 700; font-size: 0.75rem; }
+.chart-reading-pos {
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.chart-reading-badge {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.15rem 0.4rem;
+  border-radius: 100px;
+}
+.chart-reading-badge-sec {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.chart-reading-book {
+  font-size: 0.7rem;
+  margin-bottom: 0.15rem;
+}
+.chart-reading-book a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chart-reading-book a:hover { opacity: 0.7; }
+.chart-reading-why {
+  font-size: 0.65rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 .share-box {
   margin-top: 1.5rem;
   text-align: center;
@@ -508,29 +685,36 @@
   font-style: italic;
 }
 
-.retake-link {
-  font-size: 0.65rem;
-  color: var(--muted);
-  margin-top: 1rem;
+/* Chart action buttons (retake, about) */
+.chart-action-btn {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 100px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  transition: all 0.15s;
   -webkit-tap-highlight-color: transparent;
-}
-.retake-link:hover {
+  background: transparent;
+  border: 1.5px solid var(--border);
   color: var(--text);
 }
-
-.about-link {
-  font-size: 0.6rem;
-  color: var(--muted);
-  margin-top: 0.5rem;
-  cursor: pointer;
-  opacity: 0.7;
-  -webkit-tap-highlight-color: transparent;
+.chart-action-btn:hover {
+  border-color: var(--text);
 }
-.about-link:hover {
-  opacity: 1;
+.chart-action-btn:active { transform: scale(0.97); }
+.chart-action-btn-subtle {
+  color: var(--muted);
+  border-color: transparent;
+}
+.chart-action-btn-subtle:hover {
+  border-color: var(--border);
+  color: var(--text);
 }
 
 /* ═══ ABOUT SCREEN ═══ */
@@ -627,6 +811,7 @@
   .intro-title { font-size: 1.8rem; }
   .intro-sub { font-size: 0.85rem; max-width: 380px; }
   .begin-btn { font-size: 0.88rem; padding: 0.95rem 2.8rem; }
+  .intro-hotkeys { font-size: 0.65rem; }
 
   /* Quiz */
   .q-number { font-size: 0.68rem; }
@@ -673,17 +858,21 @@
     padding: 0.75rem 0.6rem;
     border-radius: 8px;
     gap: 0.2rem;
+    min-height: 160px;
   }
-  .cell .meme-name { font-size: 0.8rem; }
-  .cell .archetype { font-size: 0.42rem; }
-  .cell .description { font-size: 0.56rem; line-height: 1.5; }
-  .cell .emoji-bg { font-size: 1.6rem; top: 0.5rem; right: 0.5rem; }
+  .cell .meme-name { font-size: 0.95rem; }
+  .cell .archetype { font-size: 0.48rem; }
+  .cell .description { font-size: 0.65rem; line-height: 1.55; }
+  .cell .emoji-bg { font-size: 1.6rem; bottom: 0.5rem; right: 0.5rem; top: auto; }
 
   .chart-footnote {
     font-size: 0.56rem;
     margin-top: 1rem;
     max-width: 600px;
   }
+
+  .chart-details-toggle { font-size: 0.82rem; }
+  .chart-details-content { font-size: 0.78rem; padding: 1.3rem; }
 
   .share-box {
     max-width: 500px;
@@ -692,5 +881,5 @@
   }
   .share-box p { font-size: 0.92rem; }
 
-  .retake-link { font-size: 0.78rem; }
+  .chart-action-btn { font-size: 0.88rem; padding: 0.9rem 1.8rem; max-width: 360px; }
 }

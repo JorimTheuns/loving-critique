@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { QUESTIONS, TOTAL_QUESTIONS } from '../data/questions';
 
 interface QuizScreenProps {
@@ -12,6 +13,22 @@ export function QuizScreen({ currentQ, answers, onSelect, onNext, onBack }: Quiz
   const progress = ((currentQ + 1) / TOTAL_QUESTIONS) * 100;
   const isLast = currentQ === TOTAL_QUESTIONS - 1;
   const hasAnswer = answers[currentQ] !== null;
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= 5) {
+        onSelect(num);
+      } else if (e.key === 'Enter' && hasAnswer) {
+        onNext();
+      } else if (e.key === 'Backspace' && currentQ > 0) {
+        e.preventDefault();
+        onBack();
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onSelect, onNext, onBack, hasAnswer, currentQ]);
 
   return (
     <div className="screen" key={currentQ}>

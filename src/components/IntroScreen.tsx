@@ -43,6 +43,9 @@ export function IntroScreen({ onBegin }: IntroScreenProps) {
       <button className="begin-btn" onClick={onBegin}>
         Begin
       </button>
+      <p className="intro-hotkeys">
+        Keyboard friendly: 1–5 to answer, Enter to continue, Backspace to go back
+      </p>
     </div>
   );
 }

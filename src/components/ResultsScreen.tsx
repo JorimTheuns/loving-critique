@@ -69,6 +69,27 @@ export function ResultsScreen({ result, answers, onShowChart }: ResultsScreenPro
       <details className="debug-panel">
         <summary className="debug-toggle">Show how your answers were scored</summary>
         <div className="debug-content">
+          {/* System explanation */}
+          <div className="scoring-narrative">
+            <div className="scoring-narrative-title">How the system works</div>
+            <p>Each axis is scored in two steps — first we check <em>whether</em> something is present, then we check <em>what kind</em> it is.</p>
+
+            <div className="scoring-narrative-axis" style={{ color: '#1878a8' }}>Self-Love</div>
+            <ol>
+              <li><strong>Is love present?</strong> Three questions check whether self-regard holds up under pressure — after failure, during struggle, and on your worst days.</li>
+              <li><strong>Is it conditional?</strong> Two questions check whether that love depends on performance — does your inner voice get harsher after failure, and does kindness feel earned? But here's the key: if your baseline is strong, these signals get discounted. The system treats temporary harshness as noise when the ground holds.</li>
+            </ol>
+            <p className="scoring-narrative-note">One question (disengagement) is a modifier — it only counts against you if the baseline is already low. That's what separates "I don't engage because I'm secure" from "I don't engage because I've checked out."</p>
+
+            <div className="scoring-narrative-axis" style={{ color: '#c07020' }}>Self-Critique</div>
+            <ol>
+              <li><strong>Is critique active?</strong> Three questions check whether self-examination is happening — and the system weighs involuntary and background critique heavier than deliberate reflection. Critique that runs by itself matters more than critique you choose.</li>
+              <li><strong>Can you turn it off?</strong> Three questions check for an off switch — can you let go after examining something, can you rest without guilt, and does stopping feel like falling behind? If the off switch works, critique is a tool. If it doesn't, it's a treadmill.</li>
+            </ol>
+          </div>
+
+          <div className="scoring-narrative-divider" />
+
           {/* Per-question breakdown */}
           {QUESTIONS.map((q, i) => (
             <div className="debug-q" key={i}>
